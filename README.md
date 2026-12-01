@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/c.png" alt="AJAX · DAW · Bloque 2 · Práctica 1 · 09 ejercicios" width="100%">
+  <img src="assets/cabecera.png" alt="AJAX · DAW · Bloque 2 · Práctica 1 · 09 ejercicios" width="100%">
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/JAVASCRIPT-000000?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
