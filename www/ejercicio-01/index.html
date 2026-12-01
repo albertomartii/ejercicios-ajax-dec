@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 01 · 1_visualizar-datos-txt</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+  <script type="text/javascript">
+      // 1. Inicializamos la variable del conector [4]
+      var XMLHttpRequestObject = false;
+
+      // Detectamos el navegador para instanciar el objeto correcto [2, 4]
+      if (window.XMLHttpRequest) {
+          XMLHttpRequestObject = new XMLHttpRequest();
+      } else if (window.ActiveXObject) {
+          XMLHttpRequestObject = new ActiveXObject("Microsoft.XMLHTTP");
+      }
+
+      // 2. Función principal para pedir los datos [2, 5, 6]
+      function sacardatos(datos, idDiv) {
+          if (XMLHttpRequestObject) {
+              var objeto = document.getElementById(idDiv);
+
+              // Preparamos la petición HTTP vía GET [2, 5, 6]
+              XMLHttpRequestObject.open("GET", datos);
+
+              // Escuchamos los cambios en la comunicación [2, 5, 7]
+              XMLHttpRequestObject.onreadystatechange = function() {
+                  // readyState == 4: datos recibidos | status == 200: respuesta OK [2, 7, 8]
+                  if (XMLHttpRequestObject.readyState == 4 && XMLHttpRequestObject.status == 200) {
+                      objeto.innerHTML = XMLHttpRequestObject.responseText; // Insertamos el texto en la capa [2, 8]
+                  }
+              };
+
+              // Enviamos la solicitud [2, 6, 8]
+              XMLHttpRequestObject.send(null);
+          }
+      }
+    </script>
+  </script>
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio 01</span>
+      <h1>1_visualizar-datos-txt</h1>
+      <p>Vamos a visualizar los datos de un archivo de texto.</p>
+    </header>
+    <!-- Botón para activar la petición -->
+    <section>
+      <form>
+        <input type="button" value="Mostrar Fichero" onclick="sacardatos('datos.txt', 'contenedor')">
+      </form>
+    </section>
+    <section>
+      <!-- Aquí se generará el resultado -->
+      <div id="contenedor">
+        <p>Aquí se mostrará el contenido del fichero.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

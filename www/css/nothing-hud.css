@@ -1,0 +1,513 @@
+/* =========================================================
+   NOTHING HUD — Tema oscuro para ejercicios de Ajax
+   Rejilla de puntos · Cristal · Degradado abstracto con ruido
+   ========================================================= */
+
+/* ---------- Tipografías ----------
+   "Doto" (Google Fonts) es la alternativa libre más parecida a NDot.
+   Si tienes la NDot original, ponla en /fuentes y se usará primero. */
+@import url("https://fonts.googleapis.com/css2?family=Doto:wght@400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+
+@font-face {
+  font-family: "NDot";
+  src: local("NDot 57"), local("NDot57"), url("fuentes/ndot-57.otf") format("opentype");
+  font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  /* Colores base */
+  --color-fondo-negro: #000000;
+  --color-superficie: #0d0d0d;
+  --color-superficie-elevada: #161616;
+  --color-texto-principal: #f2f2f2;
+  --color-texto-secundario: #8a8a8a;
+  --color-texto-apagado: #555555;
+  --color-acento-rojo: #d71921;
+  --color-acento-rojo-suave: rgba(215, 25, 33, 0.18);
+  --color-exito-verde: #3ddc84;
+  --color-aviso-amarillo: #ffc400;
+
+  /* Bordes y cristal */
+  --color-borde-cristal: rgba(255, 255, 255, 0.09);
+  --color-borde-cristal-hover: rgba(255, 255, 255, 0.22);
+  --fondo-cristal: rgba(18, 18, 18, 0.45);
+  --desenfoque-cristal: blur(18px) saturate(140%);
+
+  /* Rejilla de puntos */
+  --color-punto-rejilla: rgba(255, 255, 255, 0.13);
+  --separacion-rejilla-puntos: 18px;
+
+  /* Tipografía */
+  --fuente-puntos: "NDot", "Doto", "Space Mono", monospace;
+  --fuente-mono: "Space Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Formas */
+  --radio-tarjeta: 22px;
+  --radio-pastilla: 999px;
+  --radio-pequeno: 10px;
+
+  /* Ruido (SVG en línea, sin imágenes externas) */
+  --textura-ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='ruido'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ruido)'/%3E%3C/svg%3E");
+
+  --transicion-rapida: 0.18s ease;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-fondo-negro);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem);
+  font-family: var(--fuente-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-texto-principal);
+  background-color: var(--color-fondo-negro);
+  /* Rejilla de puntos */
+  background-image: radial-gradient(circle, var(--color-punto-rejilla) 1px, transparent 1.3px);
+  background-size: var(--separacion-rejilla-puntos) var(--separacion-rejilla-puntos);
+  background-attachment: fixed;
+  position: relative;
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Degradado abstracto (manchas difuminadas) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 18% 22%, rgba(215, 25, 33, 0.30), transparent 70%),
+    radial-gradient(30% 28% at 85% 18%, rgba(255, 255, 255, 0.09), transparent 70%),
+    radial-gradient(42% 36% at 75% 88%, rgba(120, 120, 120, 0.16), transparent 70%),
+    radial-gradient(25% 22% at 10% 90%, rgba(215, 25, 33, 0.12), transparent 70%);
+  filter: blur(40px);
+  animation: deriva-degradado 28s ease-in-out infinite alternate;
+}
+
+/* Grano de ruido por encima de todo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: var(--textura-ruido);
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+
+@keyframes deriva-degradado {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(3%, -2%) scale(1.05); }
+  100% { transform: translate(-2%, 3%) scale(1); }
+}
+
+::selection {
+  background: var(--color-acento-rojo);
+  color: #fff;
+}
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3 {
+  font-family: var(--fuente-puntos);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+
+/* Punto rojo tipo Nothing delante del título */
+h1::after {
+  content: ".";
+  color: var(--color-acento-rojo);
+}
+
+p { margin: 0 0 1em; color: var(--color-texto-secundario); }
+
+a {
+  color: var(--color-texto-principal);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-texto-apagado);
+  transition: color var(--transicion-rapida), border-color var(--transicion-rapida);
+}
+a:hover { color: var(--color-acento-rojo); border-color: var(--color-acento-rojo); }
+
+/* Etiqueta pequeña estilo HUD: <span class="etiqueta">Estado</span> */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-texto-secundario);
+}
+.etiqueta::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-acento-rojo);
+  box-shadow: 0 0 10px var(--color-acento-rojo);
+}
+
+/* Número grande con tipografía de puntos: <span class="dato-grande">42</span> */
+.dato-grande {
+  font-family: var(--fuente-puntos);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ---------- Contenedores ---------- */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rejilla-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* Cristal (por defecto en section, form, article y .tarjeta) */
+section,
+form,
+article,
+.tarjeta,
+.cristal {
+  position: relative;
+  background: var(--fondo-cristal);
+  backdrop-filter: var(--desenfoque-cristal);
+  -webkit-backdrop-filter: var(--desenfoque-cristal);
+  border: 1px solid var(--color-borde-cristal);
+  border-radius: var(--radio-tarjeta);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 50px -20px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  transition: border-color var(--transicion-rapida), transform var(--transicion-rapida);
+}
+
+section section,
+section form,
+section article {
+  margin-bottom: 1rem;
+}
+
+.tarjeta:hover,
+article:hover {
+  border-color: var(--color-borde-cristal-hover);
+  transform: translateY(-2px);
+}
+
+/* Degradado abstracto con ruido (opaco) */
+.degradado-ruido {
+  position: relative;
+  border-radius: var(--radio-tarjeta);
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-borde-cristal);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(215, 25, 33, 0.55), transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(255, 255, 255, 0.14), transparent 60%),
+    linear-gradient(160deg, #1a1a1a, #050505);
+}
+
+/* Cristal + ruido combinados */
+.cristal-ruido {
+  background:
+    radial-gradient(100% 80% at 0% 0%, rgba(215, 25, 33, 0.22), transparent 60%),
+    var(--fondo-cristal);
+}
+
+.degradado-ruido::before,
+.cristal-ruido::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--textura-ruido);
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+}
+
+.degradado-ruido > *,
+.cristal-ruido > * {
+  position: relative;
+}
+
+/* Zona con rejilla de puntos más marcada */
+.rejilla-puntos {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1px, transparent 1.4px);
+  background-size: 12px 12px;
+}
+
+/* ---------- Formularios ---------- */
+label {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-texto-secundario);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.95rem;
+  color: var(--color-texto-principal);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--color-borde-cristal);
+  border-radius: var(--radio-pequeno);
+  outline: none;
+  transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-texto-apagado);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-acento-rojo);
+  box-shadow: 0 0 0 3px var(--color-acento-rojo-suave);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  margin: 0 0.5rem 0 0;
+  accent-color: var(--color-acento-rojo);
+}
+
+/* ---------- Botones ---------- */
+button,
+.boton,
+input[type="submit"],
+input[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: auto;
+  margin: 0 0.4rem 0.4rem 0;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-fondo-negro);
+  background: var(--color-texto-principal);
+  border: 1px solid var(--color-texto-principal);
+  border-radius: var(--radio-pastilla);
+  cursor: pointer;
+  transition: background var(--transicion-rapida), color var(--transicion-rapida),
+    transform var(--transicion-rapida), box-shadow var(--transicion-rapida);
+}
+
+button:hover,
+.boton:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+  background: var(--color-acento-rojo);
+  border-color: var(--color-acento-rojo);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(215, 25, 33, 0.45);
+}
+
+button:active { transform: scale(0.97); }
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.boton-rojo {
+  background: var(--color-acento-rojo);
+  border-color: var(--color-acento-rojo);
+  color: #fff;
+}
+
+.boton-contorno {
+  background: transparent;
+  color: var(--color-texto-principal);
+  border-color: var(--color-borde-cristal-hover);
+}
+
+/* ---------- Resultados Ajax ---------- */
+ul.lista-resultados,
+ol.lista-resultados {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-resultados li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed var(--color-borde-cristal);
+}
+.lista-resultados li:last-child { border-bottom: none; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-texto-secundario);
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--color-borde-cristal-hover);
+}
+
+td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px dashed var(--color-borde-cristal);
+}
+
+tbody tr { transition: background var(--transicion-rapida); }
+tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+
+pre,
+code {
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  max-height: 420px;
+  overflow: auto;
+  color: #d8d8d8;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--color-borde-cristal);
+  border-radius: var(--radio-pequeno);
+}
+
+code {
+  padding: 0.1em 0.4em;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 5px;
+}
+pre code { padding: 0; background: none; }
+
+/* ---------- Mensajes de estado ---------- */
+.mensaje-estado {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  border-radius: var(--radio-pequeno);
+  border: 1px solid var(--color-borde-cristal);
+  background: rgba(0, 0, 0, 0.5);
+}
+.mensaje-estado::before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-texto-secundario);
+}
+
+.mensaje-exito { border-color: rgba(61, 220, 132, 0.35); }
+.mensaje-exito::before { background: var(--color-exito-verde); box-shadow: 0 0 10px var(--color-exito-verde); }
+
+.mensaje-error { border-color: rgba(215, 25, 33, 0.5); background: var(--color-acento-rojo-suave); }
+.mensaje-error::before { background: var(--color-acento-rojo); box-shadow: 0 0 10px var(--color-acento-rojo); }
+
+.mensaje-aviso { border-color: rgba(255, 196, 0, 0.35); }
+.mensaje-aviso::before { background: var(--color-aviso-amarillo); }
+
+/* ---------- Indicador de carga (puntos estilo matriz) ----------
+   <div class="cargando"><span></span><span></span><span></span></div> */
+.cargando {
+  display: inline-flex;
+  gap: 6px;
+  padding: 0.5rem 0;
+}
+.cargando span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-texto-principal);
+  animation: parpadeo-punto 1s infinite ease-in-out;
+}
+.cargando span:nth-child(2) { animation-delay: 0.15s; }
+.cargando span:nth-child(3) { animation-delay: 0.3s; background: var(--color-acento-rojo); }
+
+@keyframes parpadeo-punto {
+  0%, 80%, 100% { opacity: 0.15; transform: scale(0.8); }
+  40%           { opacity: 1;    transform: scale(1); }
+}
+
+/* Aparición suave para resultados recién cargados */
+.aparecer {
+  animation: aparicion-resultado 0.35s ease both;
+}
+@keyframes aparicion-resultado {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Extras ---------- */
+hr {
+  border: none;
+  height: 1px;
+  margin: 1.5rem 0;
+  background-image: radial-gradient(circle, var(--color-texto-apagado) 1px, transparent 1.2px);
+  background-size: 8px 1px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-acento-rojo); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

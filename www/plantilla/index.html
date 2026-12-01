@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio {{NUMERO}} · {{TITULO}}</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio {{NUMERO}}</span>
+      <h1>{{TITULO}}</h1>
+      <p>{{DESCRIPCION}}</p>
+    </header>
+
+    <!-- Entrada de datos -->
+    <form id="formularioEjercicio">
+      <h3>Petición</h3>
+      <label for="campoEntrada">Dato a enviar</label>
+      <input id="campoEntrada" name="campoEntrada" type="text" placeholder="Escribe aquí…">
+      <button type="submit">Enviar</button>
+      <button type="button" class="boton-contorno" id="botonLimpiar">Limpiar</button>
+    </form>
+
+    <!-- Salida de resultados -->
+    <section>
+      <h3>Resultado</h3>
+      <div id="zonaResultados">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
