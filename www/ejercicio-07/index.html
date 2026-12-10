@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 07 · Tabla de multiplicar con PHP</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio 07</span>
+      <h1>Tabla de multiplicar con PHP</h1>
+      <p>Envía dos parámetros por GET a <code>tabla.php</code> y el servidor devuelve la tabla.</p>
+    </header>
+
+    <form id="formularioEjercicio">
+      <h3>Petición</h3>
+      <label for="campoNumeroTabla">Número de la tabla</label>
+      <input id="campoNumeroTabla" name="numero" type="number" value="7" required>
+      <label for="campoMultiplicarHasta">Multiplicar hasta</label>
+      <input id="campoMultiplicarHasta" name="hasta" type="number" value="10" min="1" max="50" required>
+      <button type="submit">Enviar</button>
+      <button type="button" class="boton-contorno" id="botonLimpiar">Limpiar</button>
+    </form>
+
+    <section>
+      <h3>Resultado <span class="etiqueta" id="textoUrlPedida"></span></h3>
+      <div id="zonaResultados">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 08 · Mostrar fichero JSON</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio 08</span>
+      <h1>Mostrar fichero JSON</h1>
+      <p>Se pide <code>modulos.json</code>, se convierte con <code>JSON.parse()</code> y se pinta en tarjetas.</p>
+    </header>
+
+    <form>
+      <h3>Petición</h3>
+      <button type="button" id="botonMostrarJson">Mostrar fichero JSON</button>
+      <button type="button" class="boton-contorno" id="botonLimpiar">Limpiar</button>
+    </form>
+
+    <section>
+      <h3>Resultado</h3>
+      <div id="zonaResultados">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+    <section>
+      <h3>JSON en bruto</h3>
+      <div id="zonaJsonEnBruto">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

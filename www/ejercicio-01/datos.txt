@@ -1,3 +1,2 @@
-¡Hola, me has descubiero!
-Esta es la flag:
-ojaisjd98u31jisidj9u3hpaos
+Hola a todos.
+Este texto viene de datos.txt y se ha cargado con Ajax sin recargar la página.

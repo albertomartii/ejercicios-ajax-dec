@@ -1,0 +1,40 @@
+services:
+  web:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_NAME: lampdb
+      DB_USER: lampuser
+      DB_PASSWORD: lamppass
+    ports:
+      - "8080:80"
+    volumes:
+      - ./www:/var/www/html:ro       # bind mount de solo lectura
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - lamp
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: lampdb
+      MYSQL_USER: lampuser
+      MYSQL_PASSWORD: lamppass
+    volumes:
+      - db_data:/var/lib/mysql       # named volume: persistencia de la BD
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lamp
+
+volumes:
+  db_data:
+
+networks:
+  lamp:

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 04 · Mostrar fichero XML</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio 04</span>
+      <h1>Mostrar fichero XML</h1>
+      <p>Se pide <code>practica.xml</code>, se recorre con el DOM (<code>responseXML</code>) y se pinta en una tabla.</p>
+    </header>
+
+    <form>
+      <h3>Petición</h3>
+      <button type="button" id="botonMostrarXml">Mostrar fichero XML</button>
+      <button type="button" class="boton-contorno" id="botonLimpiar">Limpiar</button>
+    </form>
+
+    <section>
+      <h3>Resultado</h3>
+      <div id="zonaResultados">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

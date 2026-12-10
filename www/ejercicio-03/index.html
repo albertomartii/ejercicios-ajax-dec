@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 03 · Cambio de imagen</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+  <style>
+    #imagenCambiante { display: block; max-width: 100%; width: 320px; margin: 0 auto; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio 03</span>
+      <h1>Cambio de imagen</h1>
+      <p>La imagen nueva se pide al servidor con XMLHttpRequest (como <code>blob</code>) y se cambia sin recargar.</p>
+    </header>
+
+    <form>
+      <h3>Petición</h3>
+      <button type="button" id="botonCambioImagen">Cambio de imagen</button>
+    </form>
+
+    <section>
+      <h3>Imagen <span class="etiqueta" id="textoNombreImagen">imagen-1.svg</span></h3>
+      <div id="zonaResultados">
+        <img id="imagenCambiante" src="imagen-1.svg" alt="Imagen actual">
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

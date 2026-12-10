@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 05 · Ejecutar fichero JavaScript</title>
+  <link rel="stylesheet" href="../css/nothing-hud.css">
+</head>
+<body>
+  <main class="contenedor">
+
+    <header>
+      <span class="etiqueta">Ajax · Ejercicio 05</span>
+      <h1>Ejecutar fichero JavaScript</h1>
+      <p>Se pide <code>codigo.js</code> como texto y se ejecuta con <code>eval()</code>.</p>
+    </header>
+
+    <form>
+      <h3>Petición</h3>
+      <button type="button" id="botonEjecutarJs">Cargar y ejecutar codigo.js</button>
+      <button type="button" class="boton-contorno" id="botonLimpiar">Limpiar</button>
+    </form>
+
+    <section>
+      <h3>Código recibido</h3>
+      <div id="zonaCodigoRecibido">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+    <section>
+      <h3>Resultado de eval()</h3>
+      <div id="zonaResultados">
+        <p>Esperando petición…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
