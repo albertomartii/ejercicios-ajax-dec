@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alumnos>
+    <alumno>
+        <nombre>Ana</nombre>
+        <modulo>Desarrollo Web</modulo>
+    </alumno>
+    <alumno>
+        <nombre>Carlos</nombre>
+        <modulo>Bases de Datos</modulo>
+    </alumno>
+</alumnos>
