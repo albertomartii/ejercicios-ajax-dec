@@ -5,44 +5,44 @@
     <title>Ejercicio 4 - Mostrar Fichero XML</title>
     <link rel="stylesheet" href="../../css/nothing-hud.css">
     <script type="text/javascript">
-        var XMLHttpRequestObject = false;
+        var objetoAjax = false;
 
-        if (window.XMLHttpRequest) {
-            XMLHttpRequestObject = new XMLHttpRequest();
-        } else if (window.ActiveXObject) {
-            XMLHttpRequestObject = new ActiveXObject("Microsoft.XMLHTTP");
-        }
+        //if (window.XMLHttpRequest) {
+            objetoAjax = new XMLHttpRequest();
+        //} else if (window.ActiveXObject) {
+        //    XMLHttpRequestObject = new ActiveXObject("Microsoft.XMLHTTP");
+        //}
 
         function cargarXML(ruta, idDiv) {
-            if (XMLHttpRequestObject) {
-                var contenedor = document.getElementById(idDiv);
+            if (objetoAjax) {
+                var destino = document.getElementById(idDiv);
 
-                XMLHttpRequestObject.open("GET", ruta);
+                objetoAjax.open("GET", ruta);
 
-                XMLHttpRequestObject.onreadystatechange = function() {
-                    if (XMLHttpRequestObject.readyState == 4 && XMLHttpRequestObject.status == 200) {
+                objetoAjax.onreadystatechange = function() {
+                    if (objetoAjax.readyState == 4 && objetoAjax.status == 200) {
                         // 1. Capturamos el documento XML estructurado
-                        var xmlDoc = XMLHttpRequestObject.responseXML;
+                        var xmlDoc = objetoAjax.responseXML;
                         
-                        // 2. Extraemos las etiquetas <alumno>
-                        var listaAlumnos = xmlDoc.getElementsByTagName("alumno");
+                        // 2. Extraemos las etiquetas <circuito>
+                        var listaCircuitos = xmlDoc.getElementsByTagName("circuito");
                         var resultadoHTML = "<ul>";
+                        
+                        // 3. Recorremos los nodos y extraemos el texto de <nombre> y <ubicacion>
+                        for (var i = 0; i < listaCircuitos.length; i++) {
+                            var nombre = listaCircuitos[i].getElementsByTagName("nombre")[0].textContent;
+                            var ubicacion = listaCircuitos[i].getElementsByTagName("ubicacion")[0].textContent;
 
-                        // 3. Recorremos los nodos y extraemos el texto de <nombre> y <modulo>
-                        for (var i = 0; i < listaAlumnos.length; i++) {
-                            var nombre = listaAlumnos[i].getElementsByTagName("nombre").childNodes.nodeValue;
-                            var modulo = listaAlumnos[i].getElementsByTagName("modulo").childNodes.nodeValue;
-                            
-                            resultadoHTML += "<li><b>" + nombre + "</b> - " + modulo + "</li>";
+                            resultadoHTML += "<li><b>" + nombre + "</b> - " + ubicacion + "</li>";
                         }
                         resultadoHTML += "</ul>";
 
                         // 4. Inyectamos la lista en la página
-                        contenedor.innerHTML = resultadoHTML;
+                        destino.innerHTML = resultadoHTML;
                     }
                 };
 
-                XMLHttpRequestObject.send(null);
+                objetoAjax.send(null);
             }
         }
     </script>
@@ -60,3 +60,8 @@
     </div>
 </body>
 </html>
+
+
+
+<!-- PREGUNTAR PORQUÉ AÚN CAMBIANDO LOS DATOS, PARANDO EL DOCKER Y VOLVIENDOLO A PONER, ME SALEN LOS DATOS DE ANTES.-->
+ <!-- Y AL CAMBIAR EL NOMBRE DE LAS ETIQUETAS DE XML, NO SALE NADA-->

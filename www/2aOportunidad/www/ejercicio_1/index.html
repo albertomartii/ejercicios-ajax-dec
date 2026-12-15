@@ -6,34 +6,33 @@
     <link rel="stylesheet" href="../css/nothing-hud.css">
     <script type="text/javascript">
         // Inicializamos la variable en false para comprobar su creación [4]
-        var XMLHttpRequestObject = false;
+        //var XMLHttpRequestObject = false;
 
         // Comprobamos el navegador para instanciar el objeto adecuado [4]
-        if (window.XMLHttpRequest) {
-            XMLHttpRequestObject = new XMLHttpRequest();
-        } else if (window.ActiveXObject) {
-            XMLHttpRequestObject = new ActiveXObject("Microsoft.XMLHTTP");
-        }
+        //if (window.XMLHttpRequest) {
+          objetoAjax = new XMLHttpRequest();
+        //} else if (window.ActiveXObject) {
+        //   XMLHttpRequestObject = new ActiveXObject("Microsoft.XMLHTTP");
+        //}
 
         // Función encargada de solicitar y colocar los datos [5]
         function sacardatos(datos, idDiv) {
-            if (XMLHttpRequestObject) {
-                var objeto = document.getElementById(idDiv);
+            if (objetoAjax) {
+                var destino = document.getElementById(idDiv);
 
                 // Configura la petición GET hacia la URL o archivo deseado [5]
-                XMLHttpRequestObject.open("GET", datos);
+                objetoAjax.open("GET", datos);
 
                 // Se ejecuta cada vez que cambia el estado de la comunicación [5]
-                XMLHttpRequestObject.onreadystatechange = function() {
+                objetoAjax.onreadystatechange = function() {
                     // readyState 4 = datos recibidos | status 200 = respuesta correcta [6, 7]
-                    if (XMLHttpRequestObject.readyState == 4 && XMLHttpRequestObject.status == 200) {
+                    if (objetoAjax.readyState == 4 && objetoAjax.status == 200) {
                         // Asigna el texto recibido a la capa HTML mediante innerHTML [7]
-                        objeto.innerHTML = XMLHttpRequestObject.responseText;
+                        destino.innerHTML = objetoAjax.responseText;
                     }
                 };
-
                 // Envía la petición al servidor (se pasa null por compatibilidad) [7]
-                XMLHttpRequestObject.send(null);
+                objetoAjax.send(null);
             }
         }
     </script>
