@@ -1,2 +1,0 @@
-Hola a todos.
-Este texto viene de datos.txt y se ha cargado con Ajax sin recargar la página.

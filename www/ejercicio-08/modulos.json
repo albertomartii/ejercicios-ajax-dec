@@ -1,9 +1,0 @@
-{
-  "ciclo": "Desarrollo de Aplicaciones Web",
-  "modulos": [
-    { "siglas": "DWEC", "nombre": "Desarrollo web en entorno cliente", "curso": 2 },
-    { "siglas": "DWES", "nombre": "Desarrollo web en entorno servidor", "curso": 2 },
-    { "siglas": "DAW", "nombre": "Despliegue de aplicaciones web", "curso": 2 },
-    { "siglas": "DIW", "nombre": "Diseño de interfaces web", "curso": 2 }
-  ]
-}

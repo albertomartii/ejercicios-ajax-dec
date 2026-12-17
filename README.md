@@ -19,17 +19,17 @@ Todos comparten el mismo estilo, `css/nothing-hud.css`, inspirado en el HUD de *
 <img src="assets/separador.svg" width="100%" alt="">
 ## ◉ &nbsp;`01` &nbsp;Ejercicios
  
-| `Nº` | Ejercicio | Técnica | Archivos de datos |
-|:---:|---|---|---|
-| **`01`** | [Mostrar fichero de texto](ejercicio-01/) | `responseText` · `readyState == 4` · `status == 200` | `datos.txt` |
-| **`02`** | [Cargar páginas con enlaces](ejercicio-02/) | `preventDefault()` + HTML parcial | `inicio.html` · `servicios.html` |
-| **`03`** | [Cambio de imagen](ejercicio-03/) | `responseType = "blob"` | `imagen-1.svg` · `imagen-2.svg` |
-| **`04`** | [Leer un XML](ejercicio-04/) | `responseXML` + DOM | `practica.xml` |
-| **`05`** | [Ejecutar JavaScript recibido](ejercicio-05/) | `eval()` | `codigo.js` |
-| **`06`** | [Fecha del sistema con PHP](ejercicio-06/) | PHP sin parámetros | `fecha.php` |
-| **`07`** | [Tabla de multiplicar con PHP](ejercicio-07/) | `GET` con parámetros · error `400` | `tabla.php` |
-| **`08`** | [Mostrar fichero JSON](ejercicio-08/) | `JSON.parse()` | `modulos.json` |
-| **`09`** | [Logo de espera](ejercicio-09/) | GIF de carga · `readyState` en directo | `espera.php` · `cargando.gif` |
+|   `Nº`   | Ejercicio                                     | Técnica                                              | Archivos de datos                |
+| :------: | --------------------------------------------- | ---------------------------------------------------- | -------------------------------- |
+| **`01`** | [Mostrar fichero de texto](ejercicio-01/)     | `responseText` · `readyState == 4` · `status == 200` | `datos.txt`                      |
+| **`02`** | [Cargar páginas con enlaces](ejercicio-02/)   | `preventDefault()` + HTML parcial                    | `inicio.html` · `servicios.html` |
+| **`03`** | [Cambio de imagen](ejercicio-03/)             | `responseType = "blob"`                              | `imagen-1.svg` · `imagen-2.svg`  |
+| **`04`** | [Leer un XML](ejercicio-04/)                  | `responseXML` + DOM                                  | `practica.xml`                   |
+| **`05`** | [Ejecutar JavaScript recibido](ejercicio-05/) | `eval()`                                             | `codigo.js`                      |
+| **`06`** | [Fecha del sistema con PHP](ejercicio-06/)    | PHP sin parámetros                                   | `fecha.php`                      |
+| **`07`** | [Tabla de multiplicar con PHP](ejercicio-07/) | `GET` con parámetros · error `400`                   | `tabla.php`                      |
+| **`08`** | [Mostrar fichero JSON](ejercicio-08/)         | `JSON.parse()`                                       | `modulos.json`                   |
+| **`09`** | [Logo de espera](ejercicio-09/)               | GIF de carga · `readyState` en directo               | `espera.php` · `cargando.gif`    |
  
 <img src="assets/separador.svg" width="100%" alt="">
 ## ◉ &nbsp;`02` &nbsp;Estructura
@@ -86,7 +86,7 @@ chmod +x crear-ejercicio.sh                                   # solo la primera 
 | **Tipografía** | Títulos en **Doto** (matriz de puntos, la más parecida a NDot) y texto en **Space Mono** |
 | **Estados** | `.cargando`, `.mensaje-exito`, `.mensaje-error`, `.mensaje-aviso` y animación `.aparecer` |
 | **Acento** | `#D71921` · el rojo de Nothing, solo para lo importante |
- 
+[[AJAX]] 
 > [!TIP]
 > Si consigues la fuente **NDot** original, guárdala en `fuentes/ndot-57.otf` y el CSS la usa automáticamente.
  
