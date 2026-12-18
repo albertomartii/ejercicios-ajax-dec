@@ -1,0 +1,10 @@
+{
+    "durezaAmortiguacion": "90%",
+    "presionNeumaticos": "2.5 bar",
+    "alturaEjeDelantero": "30 cm",
+    "alturaEjeTrasero": "35 cm",
+    "presionTurbo": "1.2 bar",
+    "presionAceite": "3.5 bar",
+    "temperaturaAceite": "90°C"    
+}
+    

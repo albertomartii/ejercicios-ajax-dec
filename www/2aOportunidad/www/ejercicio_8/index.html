@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Mostrar Fichero de Texto</title>
+    <link rel="stylesheet" href="../css/nothing-hud.css">
+    <script type="text/javascript">
+        // Inicializamos la variable en false para comprobar su creación [4]
+        //var XMLHttpRequestObject = false;
+
+        // Comprobamos el navegador para instanciar el objeto adecuado [4]
+        //if (window.XMLHttpRequest) {
+          objetoAjax = new XMLHttpRequest();   // <- ESTO ES UNA CLASE
+        //} else if (window.ActiveXObject) {
+        //   XMLHttpRequestObject = new ActiveXObject("Microsoft.XMLHTTP");
+        //}
+
+        // Función encargada de solicitar y colocar los datos [5]
+        function sacardatos(datos, idDiv) {
+            if (objetoAjax) {
+                var destino = document.getElementById(idDiv);
+
+                // Configura la petición GET hacia la URL o archivo deseado [5]
+                objetoAjax.open("GET", datos);
+
+                // Se ejecuta cada vez que cambia el estado de la comunicación [5]
+                objetoAjax.onreadystatechange = function() {
+                    // readyState 4 = datos recibidos | status 200 = respuesta correcta [6, 7]
+                    if (objetoAjax.readyState == 4 && objetoAjax.status == 200) {
+                        // Asigna el texto recibido a la capa HTML mediante innerHTML [7]
+                        const resultadoDelServidor = JSON.parse(objetoAjax.responseText);
+                        let contenido = "";
+                        for (const propiedad in resultadoDelServidor) {
+                            contenido += `<p><strong>${propiedad}:</strong> ${resultadoDelServidor[propiedad]}</p>`;
+                        }
+                        destino.innerHTML = contenido;
+                    }
+                };
+                // Envía la petición al servidor (se pasa null por compatibilidad) [7]
+                objetoAjax.send(null);
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Mostrar Fichero de JSON en Ajax</h1>
+    <p>Te suena este ejercicio? Es igual que el del TXT, pero con json. (solo por fuera)</p>
+    <form>
+        <!-- Botón que activa la función pasando el archivo y el id del contenedor [2, 8] -->
+        <input type="button" value="Mostrar Fichero" onclick="sacardatos('datos.json', 'contenedor')">
+    </form>
+
+    <!-- Zona (div) donde se insertará el texto [2, 8] -->
+    <div id="contenedor" style="background-color:#c266ff; padding: 15px; margin-top: 10px;">
+        <p>Mostrará contenido del fichero</p>
+    </div>
+</body>
+</html>
