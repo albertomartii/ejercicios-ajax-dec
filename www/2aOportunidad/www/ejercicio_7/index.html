@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Mostrar Fichero de Texto</title>
+    <link rel="stylesheet" href="../css/nothing-hud.css">
+    <script type="text/javascript">
+        // Inicializamos la variable en false para comprobar su creación [4]
+        //var XMLHttpRequestObject = false;
+
+        // Comprobamos el navegador para instanciar el objeto adecuado [4]
+        //if (window.XMLHttpRequest) {
+          objetoAjax = new XMLHttpRequest();   // <- ESTO ES UNA CLASE
+
+        // Función encargada de solicitar y colocar los datos [5]
+        function ejecutarCodigo(codigo, idDiv) {
+            if (objetoAjax) {
+                var destino = document.getElementById(idDiv);
+                var primerValor = document.getElementById("primerNumero").value;
+                var segundoValor = document.getElementById("segundoNumero").value;
+                var operacion = document.getElementById("operacion").value;
+
+                // Configura la petición GET hacia la URL o archivo deseado [5]
+                objetoAjax.open("GET", "calculadora.php?primerNumero="+primerValor
+                                        +"&segundoNumero="+segundoValor
+                                        +"&operacion="+operacion, true);
+
+                // Se ejecuta cada vez que cambia el estado de la comunicación [5]
+                objetoAjax.onreadystatechange = function() {
+                    // readyState 4 = datos recibidos | status 200 = respuesta correcta [6, 7]
+                    if (objetoAjax.readyState == 4 && objetoAjax.status == 200) {
+                        // Asigna el texto recibido a la capa HTML mediante innerHTML [7]
+                        const resultadoDelServidor = JSON.parse(objetoAjax.responseText);
+                        destino.innerHTML = `<p><b>Resultado:</b> ${resultadoDelServidor.resultado}</p>`;
+
+                        
+                    }
+                };
+                // Envía la petición al servidor (se pasa null por compatibilidad) [7]
+                objetoAjax.send();
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Ejercicio 6: Mostrar información del sistema con eval y php</h1>
+    
+    <label for="primerNumero">Primer Número:</label>
+    <input type="number" id="primerNumero" name="primerNumero"><br><br>
+    
+    <label for="segundoNumero">Segundo Número:</label>
+    <input type="number" id="segundoNumero" name="segundoNumero"><br><br>
+    
+    <label for="operacion">Operación:</label>
+    
+    <select id="operacion" name="operacion">
+        <option value="sumar">Sumar</option>
+        <option value="restar">Restar</option>
+        <option value="multiplicar">Multiplicar</option>
+        <option value="dividir">Dividir</option>
+    </select><br><br>
+    
+    <button onclick="ejecutarCodigo('calculadora.php', 'resultado')">Obtener Resultado</button>
+    <div id="resultado"></div>
+</body>
